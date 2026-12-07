@@ -32,6 +32,14 @@ def check(line: str) -> None:
     assert line.strip(), "must not be only whitespace"
     assert all(ord(c) >= 32 or c in "\t" for c in line), "no control chars"
     line.encode("utf-8")
+    # On-task guard: the line must name Indonesia or a recognisably
+    # Indonesian place, food or sound, so it really promotes Indonesia.
+    markers = (
+        "Indonesia", "Bromo", "Komodo", "Yogyakarta", "Bali", "Flores",
+        "Raja Ampat", "rendang", "nasi goreng", "satay", "gamelan",
+        "klepon", "babi guling",
+    )
+    assert any(m in line for m in markers), "line must name Indonesia"
 
 
 def main(argv: list[str]) -> int:
